@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control Bio | React</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <a href="index.html" class="back-link">← Menú Principal</a>
+        <h2>Gestor de Sujetos (React)</h2>
+        <div id="mount-point"></div>
+    </div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const SistemaSujetos = () => {
+            const [lista, setLista] = useState([]);
+            const [inputs, setInputs] = useState({ nom:'', ape:'', ed:'', al:'', pe:'' });
+
+            const actualizarInput = e => setInputs({...inputs, [e.target.id]: e.target.value});
+
+            const procesarForm = e => {
+                e.preventDefault();
+                const calc = (Number(inputs.pe) / (Number(inputs.al) * Number(inputs.al))).toFixed(1);
+                
+                setLista([...lista, {
+                    codigo: Math.random().toString(36).substr(2, 9),
+                    ...inputs,
+                    imc: calc
+                }]);
+                setInputs({ nom:'', ape:'', ed:'', al:'', pe:'' });
+            };
+
+            const purgar = (cod) => setLista(lista.filter(item => item.codigo !== cod));
+
+            return (
+                <div className="split-layout">
+                    <div className="panel-left">
+                        <h3 style={{marginBottom:'15px', fontSize:'1rem'}}>Nuevo Ingreso</h3>
+                        <form onSubmit={procesarForm}>
+                            <div className="field"><label>Nombre</label><input type="text" id="nom" value={inputs.nom} onChange={actualizarInput} required/></div>
+                            <div className="field"><label>Apellido</label><input type="text" id="ape" value={inputs.ape} onChange={actualizarInput} required/></div>
+                            <div className="field"><label>Edad</label><input type="number" id="ed" value={inputs.ed} onChange={actualizarInput} required/></div>
+                            <div className="field"><label>Altura (m)</label><input type="number" step="0.01" id="al" value={inputs.al} onChange={actualizarInput} required/></div>
+                            <div className="field"><label>Peso (kg)</label><input type="number" step="0.1" id="pe" value={inputs.pe} onChange={actualizarInput} required/></div>
+                            <button type="submit" className="btn-action">Registrar (React)</button>
+                        </form>
+                    </div>
+
+                    <div className="panel-right">
+                        <table className="data-table">
+                            <thead>
+                                <tr><th>Sujeto</th><th>Edad</th><th>Altura</th><th>Peso</th><th>IMC</th><th></th></tr>
+                            </thead>
+                            <tbody>
+                                {lista.map(i => (
+                                    <tr key={i.codigo}>
+                                        <td><strong>{i.ape}</strong>, {i.nom}</td>
+                                        <td>{i.ed}</td><td>{i.al}m</td><td>{i.pe}kg</td>
+                                        <td style={{color:'var(--accent)', fontWeight:'bold'}}>{i.imc}</td>
+                                        <td style={{textAlign:'right'}}><button className="badge-del" onClick={() => purgar(i.codigo)}>X</button></td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('mount-point')).render(<SistemaSujetos />);
+    </script>
+</body>
+</html>
