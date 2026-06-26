@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulos | Ejercicio 1</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <style>
+        .toolbar { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .btn-tool { background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem;}
+        .btn-tool:hover { border-color: var(--accent); }
+        
+        .flex-box { display: flex; flex-wrap: wrap; gap: 16px; }
+        .node-card {
+            background: var(--bg-surface); border: 1px solid var(--border);
+            border-left: 4px solid var(--accent); border-radius: 6px;
+            padding: 18px; flex: 1 1 calc(50% - 16px); /* 2 columnas en vez de 3 */
+            min-width: 260px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <a href="index.html" class="back-link">← Menú Principal</a>
+        <h2 style="margin-bottom: 20px;">Catálogo de Servicios</h2>
+
+        <div class="toolbar">
+            <button class="btn-tool" onclick="ejecutarFiltro('TODOS')">Ver Todos</button>
+            <button class="btn-tool" onclick="ejecutarFiltro('Core')">Base (Core)</button>
+            <button class="btn-tool" onclick="ejecutarFiltro('Servicio')">Servicios</button>
+            <button class="btn-tool" onclick="alternarOrden()">Reordenar Vista</button>
+        </div>
+
+        <div id="escenario" class="flex-box"></div>
+    </div>
+    <script src="src/flexbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control Bio | Ejercicio 2</title>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+    <div class="wrapper">
+        <a href="index.html" class="back-link">← Menú Principal</a>
+        <h2>Gestor de Sujetos (DOM)</h2>
+
+        <div class="split-layout">
+            <div class="panel-left">
+                <h3 style="margin-bottom:15px; font-size:1rem;">Nuevo Ingreso</h3>
+                <form id="formulario-dom">
+                    <div class="field"><label>Nombre</label><input type="text" id="inp-nom" required></div>
+                    <div class="field"><label>Apellido</label><input type="text" id="inp-ape" required></div>
+                    <div class="field"><label>Edad</label><input type="number" id="inp-edad" required></div>
+                    <div class="field"><label>Altura (Metros)</label><input type="number" step="0.01" id="inp-alt" placeholder="1.75" required></div>
+                    <div class="field"><label>Peso (Kg)</label><input type="number" step="0.1" id="inp-peso" placeholder="70.5" required></div>
+                    <button type="submit" class="btn-action">Registrar en Tabla</button>
+                </form>
+            </div>
+
+            <div class="panel-right">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Sujeto</th><th>Edad</th><th>Altura</th><th>Peso</th><th>IMC</th><th></th></tr>
+                    </thead>
+                    <tbody id="filas-datos"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="src/personas.js"></script>
+</body>
+</html>
